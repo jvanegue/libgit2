@@ -974,7 +974,7 @@ int git_stash_apply_init_options(git_stash_apply_options *opts, unsigned int ver
 #define NOTIFY_PROGRESS(opts, progress_type)				\
 	do {								\
 		if ((opts).progress_cb &&				\
-		    (error = (opts).progress_cb((progress_type), (opts).progress_payload))) { \
+		    (error = (opts).progress_cb((progress_type), (opts).payload))) { \
 			error = (error < 0) ? error : -1;		\
 			goto cleanup;					\
 		}							\

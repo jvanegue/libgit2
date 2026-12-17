@@ -206,7 +206,9 @@ typedef struct git_stash_apply_options {
 
 	/** Optional callback to notify the consumer of application progress. */
 	git_stash_apply_progress_cb progress_cb;
-	void *progress_payload;
+
+	/** Optional payload to pass to callback. */
+	void *payload;
 } git_stash_apply_options;
 
 /** Current version for the `git_stash_apply_options` structure */
