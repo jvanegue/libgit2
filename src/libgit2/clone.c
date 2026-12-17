@@ -334,7 +334,7 @@ static int create_and_configure_origin(
 	git_remote *origin = NULL;
 	char buf[GIT_PATH_MAX];
 	git_remote_create_cb remote_create = options->remote_cb;
-	void *payload = options->remote_cb_payload;
+	void *payload = options->payload;
 
 	/* If the path is local and exists it should be the absolute path. */
 	if (!git_net_str_is_url(url) && git_fs_path_root(url) < 0 &&
@@ -644,7 +644,7 @@ static int clone_repo(
 	else
 		repository_cb = default_repository_create;
 
-	if ((error = repository_cb(&repo, local_path, options.bare, options.repository_cb_payload)) < 0)
+	if ((error = repository_cb(&repo, local_path, options.bare, options.payload)) < 0)
 		return error;
 
 	if (!(error = create_and_configure_origin(&origin, repo, url, &options))) {
