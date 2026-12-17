@@ -353,14 +353,14 @@ typedef struct git_checkout_options {
 	 */
 	git_checkout_notify_cb notify_cb;
 
-	/** Payload passed to notify_cb */
-	void *notify_payload;
-
 	/** Optional callback to notify the consumer of checkout progress. */
 	git_checkout_progress_cb progress_cb;
 
-	/** Payload passed to progress_cb */
-	void *progress_payload;
+	/** Optional callback to notify the consumer of performance data. */
+	git_checkout_perfdata_cb perfdata_cb;
+
+	/** Payload passed to callbacks */
+	void *payload;
 
 	/**
 	 * A list of wildmatch patterns or paths.
@@ -392,12 +392,6 @@ typedef struct git_checkout_options {
 	const char *ancestor_label; /**< the name of the common ancestor side of conflicts */
 	const char *our_label; /**< the name of the "our" side of conflicts */
 	const char *their_label; /**< the name of the "their" side of conflicts */
-
-	/** Optional callback to notify the consumer of performance data. */
-	git_checkout_perfdata_cb perfdata_cb;
-
-	/** Payload passed to perfdata_cb */
-	void *perfdata_payload;
 } git_checkout_options;
 
 

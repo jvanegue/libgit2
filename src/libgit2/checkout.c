@@ -100,7 +100,7 @@ static int report_progress(checkout_data *data, const char *path)
 
 	error = data->opts.progress_cb(
 		path, data->completed_steps, data->total_steps,
-		data->opts.progress_payload);
+		data->opts.payload);
 
 	return git_error_set_after_callback_function(error, "git_checkout progress");
 }
@@ -168,7 +168,7 @@ static int checkout_notify(
 
 	{
 		int error = data->opts.notify_cb(
-			why, path, baseline, target, workdir, data->opts.notify_payload);
+			why, path, baseline, target, workdir, data->opts.payload);
 
 		return git_error_set_after_callback_function(
 			error, "git_checkout notification");
@@ -3048,7 +3048,7 @@ int git_checkout_iterator(
 	GIT_ASSERT(data.completed_steps == data.total_steps);
 
 	if (data.opts.perfdata_cb)
-		data.opts.perfdata_cb(&data.perfdata, data.opts.perfdata_payload);
+		data.opts.perfdata_cb(&data.perfdata, data.opts.payload);
 
 cleanup:
 	if (!error && data.index != NULL &&
